@@ -16,8 +16,8 @@ jobs:
       - run: npm test
   publish:
     needs: test
-    # Skipped until Settings > Pages > Source is set to GitHub Actions, and in forks without Pages.
-    if: github.ref == 'refs/heads/main' && github.event.repository.has_pages
+    # Needs Settings > Pages > Source set to GitHub Actions. Forks are skipped.
+    if: github.ref == 'refs/heads/main' && !github.event.repository.fork
     runs-on: ubuntu-latest
     permissions:
       contents: read

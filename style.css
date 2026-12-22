@@ -1,0 +1,61 @@
+/* Colours borrowed from the blue-lit, red-needled clusters these cars left the factory with. */
+:root {
+  --bg: #0d1226; --panel: #141b36; --line: #2a3560; --text: #dfe6ff; --dim: #93a0cf;
+  --blue: #5b86ff; --red: #ff4b3e; --amber: #ffc04d;
+  color-scheme: dark;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); color: var(--text); }
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+h1 { font-size: 18px; margin: 0 12px 0 0; border-left: 4px solid var(--red); padding-left: 10px; }
+h2 { font-size: 20px; margin: 0; scroll-margin-top: 14px; }
+.gap { flex: 1; }
+button, input[type=number], input[type=search] { font: inherit; color: inherit; background: #1d2648; border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--blue); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--blue); border-color: var(--blue); color: #081030; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+#welcome { max-width: 760px; padding: 40px 24px; margin: 0 auto; overflow: auto; }
+.guide { border-collapse: collapse; width: 100%; margin: 20px 0; }
+.guide th, .guide td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.guide th { color: var(--dim); font-weight: 500; }
+.warn { border-left: 4px solid var(--amber); padding-left: 12px; }
+#editor { display: grid; grid-template-columns: 280px 1fr; min-height: 0; }
+aside { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--panel); border-right: 1px solid var(--line); min-height: 0; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+dt { color: var(--dim); } dd { margin: 0; overflow-wrap: anywhere; }
+#maps { overflow: auto; flex: 1; min-height: 120px; }
+#maps h3 { font-size: 13px; color: var(--dim); font-weight: 500; margin: 12px 0 4px; }
+#maps button { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: none; border-color: transparent; padding: 5px 8px; }
+#maps button small { color: var(--dim); font-variant-numeric: tabular-nums; }
+#maps button[aria-current=true] { background: #26325f; border-color: var(--blue); }
+#maps button.edited span::after { content: " (edited)"; color: var(--amber); }
+section { display: grid; grid-template-rows: auto auto minmax(120px, auto) minmax(200px, 1fr); gap: 12px; padding: 16px; min-width: 0; min-height: 0; overflow: auto; }
+.title p { margin: 2px 0 0; color: var(--dim); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tools input[type=number] { width: 90px; }
+.check { display: flex; gap: 6px; align-items: center; }
+#grid { overflow: auto; }
+#grid table { border-collapse: collapse; font-variant-numeric: tabular-nums; user-select: none; }
+#grid th { color: var(--dim); font-weight: 500; padding: 4px 8px; text-align: right; cursor: pointer; }
+#grid th:first-child { position: sticky; left: 0; background: var(--bg); }
+#grid td { padding: 4px 8px; text-align: right; min-width: 54px; color: #fff; border: 1px solid var(--bg); cursor: cell; }
+#grid td.edited { text-decoration: underline 2px var(--amber); }
+#grid td.sel { outline: 2px solid var(--amber); outline-offset: -2px; }
+#surface { width: 100%; height: 100%; min-height: 200px; cursor: grab; touch-action: none; }
+footer { padding: 6px 16px; background: var(--panel); border-top: 1px solid var(--line); color: var(--dim); }
+footer.bad { color: var(--amber); }
+body.drop { box-shadow: inset 0 0 0 4px var(--blue); }
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column; height: auto; min-height: 100vh; }
+  main { flex: 1; }
+  h1, .gap { flex: 0 0 100%; }
+  header button { flex: 1; }
+  input[type=number], input[type=search] { font-size: 16px; } /* iPhones zoom in on anything smaller */
+  footer { position: sticky; bottom: 0; } /* keep warnings in view */
+  #editor { grid-template-columns: 1fr; }
+  aside { border-right: 0; } #maps { max-height: 220px; }
+}

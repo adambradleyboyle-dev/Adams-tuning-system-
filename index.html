@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:">
+<title>Adam's Tuning System</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Adam's Tuning System</h1>
+  <button id="open">Open file</button>
+  <button id="demo">Try demo</button>
+  <span class="gap"></span>
+  <button id="undo" disabled>Undo</button>
+  <button id="redo" disabled>Redo</button>
+  <button id="save" class="primary" disabled>Export file</button>
+  <input id="file" type="file" hidden>
+</header>
+
+<main id="welcome">
+  <h2>Map editing for VW Group 1.9 diesels</h2>
+  <p>Open a full flash read from your ECU, or drop it anywhere on this page. The file stays on this device.</p>
+  <table class="guide">
+    <thead><tr><th>Engine</th><th>Usual ECU</th><th>Support</th></tr></thead>
+    <tbody>
+      <tr><td>AAZ, 1Y</td><td>None, mechanical pump</td><td>Nothing to map</td></tr>
+      <tr><td>1Z, AHU, AFN</td><td>MSA15 / early EDC</td><td>Planned</td></tr>
+      <tr><td>ALH, AHF, ASV</td><td>EDC15V / VM+</td><td>Experimental, view only</td></tr>
+      <tr><td>AJM, ASZ, ARL, ATD</td><td>EDC15P</td><td>Edit, with checksums on known layouts</td></tr>
+      <tr><td>BKC, BXE, BLS</td><td>EDC16</td><td>Experimental, view only</td></tr>
+    </tbody>
+  </table>
+  <p class="warn">Experimental. No export has been flashed to a car yet. Keep an untouched copy of your original read, and do not flash a car you rely on.</p>
+</main>
+
+<main id="editor" hidden>
+  <aside>
+    <dl id="info"></dl>
+    <input id="search" type="search" placeholder="Find a map or address" aria-label="Find a map or address">
+    <label class="check"><input id="all" type="checkbox"> Show unidentified maps</label>
+    <nav id="maps" aria-label="Maps"></nav>
+  </aside>
+  <section>
+    <div class="title"><h2 id="name"></h2><p id="desc"></p></div>
+    <div class="tools">
+      <label>Value <input id="amount" type="number" step="any" value="5"></label>
+      <button data-op="set">Set</button>
+      <button data-op="add">Add</button>
+      <button data-op="percent">Change by %</button>
+      <button data-op="smooth">Smooth</button>
+      <button data-op="revert">Restore original</button>
+      <label class="check"><input id="diff" type="checkbox"> Show difference</label>
+    </div>
+    <div id="grid" tabindex="0" aria-label="Map values. Arrow keys move, Shift extends the selection, type a number to set."></div>
+    <canvas id="surface" aria-label="3D view of the map. Drag to rotate."></canvas>
+  </section>
+</main>
+<footer id="status" role="status">No file open</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

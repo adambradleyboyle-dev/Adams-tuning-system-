@@ -1,0 +1,13 @@
+{
+  "name": "adams-tuning-system",
+  "version": "0.1.0",
+  "description": "A free ECU map editor for VW Group 1.9 diesels",
+  "type": "module",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

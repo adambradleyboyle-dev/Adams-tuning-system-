@@ -1,0 +1,8 @@
+node_modules/
+# ECU dumps are manufacturer firmware: never commit them
+*.bin
+*.BIN
+*.ori
+*.ORI
+*.mod
+/dumps/

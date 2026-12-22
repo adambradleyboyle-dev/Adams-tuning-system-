@@ -2,6 +2,8 @@
 
 A free, open-source ECU map editor for VW Group 1.9 diesels. It runs in the browser, and ECU files never leave your device.
 
+**[Open the app](https://adambradleyboyle-dev.github.io/Adams-tuning-system-/)** (nothing to install)
+
 > **Experimental.** Tested on 20 sample EDC15P files, but no export has been flashed to a car yet. A wrong map or checksum can stop an engine starting or damage it. Always keep an untouched copy of your original read.
 
 ## Run it
